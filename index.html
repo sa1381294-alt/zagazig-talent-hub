@@ -34,6 +34,17 @@ h1 span{display:block;color:var(--lime)}.hero h2{font-size:clamp(22px,3vw,32px);
 .apply-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:38px;align-items:center}.apply-message{direction:ltr;text-align:left}.green-line{width:48px;height:4px;background:var(--green);margin-bottom:20px}.apply-message h2{font:500 clamp(38px,5vw,58px)/1.03 'Playfair Display',Georgia,serif;margin:0 0 18px}.apply-message h2 span{color:var(--lime)}.apply-message p{direction:rtl;text-align:left;line-height:1.9;font-size:17px}
 .formbox{border:1px solid var(--line);border-radius:16px;background:rgba(2,19,11,.91);padding:25px;box-shadow:0 18px 60px #0004}.formbox h3{font-size:23px;margin:0 0 18px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:13px;margin-bottom:6px;color:#e8ede4}input,select,textarea{width:100%;background:rgba(226,239,220,.09);border:1px solid rgba(226,239,220,.15);border-radius:6px;color:#fff;padding:12px;font:13px 'Cairo',sans-serif;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green)}input::placeholder,textarea::placeholder{color:#98a599}select option{color:#172219}textarea{resize:vertical;min-height:72px}.full{grid-column:1/-1}.submit{grid-column:1/-1;border:0;border-radius:6px;background:var(--green);padding:14px;color:#fff;font:700 15px 'Cairo',sans-serif;cursor:pointer}.submit:hover{background:#79c751}.submit:disabled{opacity:.6;cursor:wait}.hint{grid-column:1/-1;color:#aab8aa;font-size:11px;line-height:1.8;text-align:center;margin:0}
+[hidden]{display:none!important}
+.success{text-align:center;padding:4px 0}
+.success-icon{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(143,202,98,.14);border:1px solid rgba(143,202,98,.45);color:var(--lime)}
+.success h3{font-size:21px;margin:0 0 8px;color:#fff}
+.success-line{color:#c9d6c6;font-size:13px;line-height:1.9;margin:0 0 18px}
+.choir{border:1px solid rgba(226,239,220,.16);border-radius:8px;padding:16px;margin:0 0 14px;background:rgba(226,239,220,.05)}
+.choir-tag{display:block;font-size:10px;letter-spacing:.1em;color:var(--gold);margin-bottom:8px}
+.choir p{font-size:12px;color:#c9d6c6;line-height:1.8;margin:0 0 12px}
+.choir-link{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font:700 13px 'Cairo',sans-serif;padding:11px 22px;border-radius:6px}
+.choir-link:hover{background:#79c751}
+.again{background:none;border:0;color:#98a599;font:12px 'Cairo',sans-serif;cursor:pointer;text-decoration:underline;padding:6px}
 footer{border-top:1px solid var(--line);padding:24px 0;background:#020e08}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-brand{display:flex;align-items:center;gap:12px;direction:ltr}.footer-brand .logo{width:58px;height:58px}.footer-name{font:600 11px/1.7 Arial,sans-serif;letter-spacing:.7px}.footer-name small{display:block;color:var(--lime);font-size:9px;letter-spacing:1.4px}.footer-tag{font:italic 23px 'Playfair Display',Georgia,serif;color:var(--lime);direction:ltr}
 @media(max-width:760px){.hero{min-height:650px}.hero-bg{background-position:center;background-image:linear-gradient(90deg,rgba(1,12,7,.84),rgba(1,12,7,.48)),linear-gradient(0deg,rgba(1,12,7,.68),transparent 35%),url('assets/hero-reference-upscaled.jpg'),url('assets/reference-original.png'),url('assets/hero.jpg'),url('assets/hero.png')}.topbar{top:14px}.logo{width:52px;height:52px}.brand-name{font-size:9px}.brand-name small{font-size:8px}.nav{gap:12px;font-size:9px}.hero-inner{margin-top:125px}.cards{grid-template-columns:repeat(2,1fr)}.card:last-child{grid-column:1/-1}.criteria-grid{grid-template-columns:repeat(2,1fr);row-gap:18px}.criterion:nth-child(2){border-left:0}.apply-grid{grid-template-columns:1fr;gap:24px}.apply-message h2{font-size:43px}.apply-message p{max-width:320px}.formbox{padding:18px}}
 @media(max-width:430px){.nav{display:none}.hero h1{font-size:44px}.hero-copy{font-size:13px}.cards{gap:9px}.card{padding:17px 9px}.card h3{font-size:15px}form{grid-template-columns:1fr}.full{grid-column:auto}.hint,.submit{grid-column:auto}.footer-tag{font-size:17px;max-width:115px;text-align:right}.footer-brand .logo{width:48px;height:48px}}
@@ -74,7 +85,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;background:#020e08}.foote
 </div></section>
 <section class="section apply" id="apply"><div class="wrap apply-grid">
 <div class="apply-message"><div class="green-line"></div><h2>SHOW US<br>WHAT <span>YOU</span><br>CAN DO.</h2><p>قدّم الآن… وكن جزءًا من الحكاية.</p></div>
-<div class="formbox"><h3>بيانات التقديم</h3>
+<div class="formbox"><h3 id="formTitle">بيانات التقديم</h3>
 <form id="applicationForm">
 <div><label for="fullname">الاسم بالكامل *</label><input id="fullname" name="fullname" autocomplete="name" required placeholder="اكتب اسمك بالكامل"></div>
 <div><label for="phone">رقم الهاتف (واتساب) *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="اكتب رقم الهاتف"></div>
@@ -84,7 +95,19 @@ footer{border-top:1px solid var(--line);padding:24px 0;background:#020e08}.foote
 <p class="hint">هنستخدم بياناتك للتواصل معك بخصوص التقديم للنشاط الفني فقط.</p>
 <button class="submit" type="submit">إرسال الطلب　←</button>
 <p class="hint" id="formStatus" aria-live="polite"></p>
-</form></div></div></section>
+</form>
+<div class="success" id="successView" hidden>
+<div class="success-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+<h3 id="successName">شكراً لك</h3>
+<p class="success-line">وصلنا طلبك واتسجّل في الردود. هنكلمك على واتساب قريب إن شاء الله.</p>
+<div class="choir" id="choirBlock" hidden>
+<span class="choir-tag">كورال جامعة الزقازيق الأهلية 2026/2027</span>
+<p>لو مجال موهبتك كورال، انضم لجروب الكورال على واتساب.</p>
+<a class="choir-link" id="choirLink" href="#" target="_blank" rel="noopener">انضم لجروب الكورال ←</a>
+</div>
+<button type="button" class="again" id="againBtn">قدّم طلب تاني</button>
+</div>
+</div></div></section>
 <footer><div class="wrap footer-inner">
 <div class="footer-brand"><img class="logo" src="assets/zagazig-university-logo.png" alt="شعار جامعة الزقازيق"><span class="footer-name">ZAGAZIG NATIONAL UNIVERSITY<br>STUDENT ACTIVITIES<small>ARTS DEPARTMENT</small></span></div>
 <div class="footer-tag">Music Brings Us Closer</div>
@@ -112,7 +135,7 @@ function parseConfig(link){
     if(entries.length < FIELD_ORDER.length) return null;
     const map = {};
     FIELD_ORDER.forEach((f,i) => map[f] = entries[i]);
-    return { url: 'https://docs.google.com/forms/d/e/' + m[1] + '/formResponse', map };
+    return { id: m[1], url: 'https://docs.google.com/forms/d/e/' + m[1] + '/formResponse', map };
   }catch(e){ return null; }
 }
 
@@ -120,6 +143,31 @@ const cfg = parseConfig(PREFILLED_LINK);
 const form = document.getElementById('applicationForm');
 const statusEl = document.getElementById('formStatus');
 const btn = form.querySelector('.submit');
+
+/* لينك جروب الكورال — مبيظهرش غير بعد ما الرد يتسجل فعلاً.
+   'choir' = لأصحاب مجال الكورال بس، 'all' = لكل اللي قدّم. */
+const CHOIR_LINK_FOR = 'choir';
+const CHOIR_LINK = 'https://chat.whatsapp.com/GrYW7zaUP91J8v8MNvSbc0';
+document.getElementById('choirLink').href = CHOIR_LINK;
+
+function showSuccess(name, talent){
+  document.getElementById('successName').textContent = name ? 'شكراً ' + name : 'شكراً لك';
+  document.getElementById('choirBlock').hidden = !(CHOIR_LINK_FOR === 'all' || talent === 'كورال');
+  form.hidden = true;
+  document.getElementById('formTitle').hidden = true;
+  const box = document.getElementById('successView');
+  box.hidden = false;
+  box.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+document.getElementById('againBtn').addEventListener('click', function(){
+  form.reset();
+  form.hidden = false;
+  document.getElementById('formTitle').hidden = false;
+  document.getElementById('successView').hidden = true;
+  statusEl.textContent = '';
+  form.scrollIntoView({ behavior:'smooth', block:'center' });
+});
 
 form.addEventListener('submit', async function(e){
   e.preventDefault();
@@ -134,16 +182,18 @@ form.addEventListener('submit', async function(e){
 
   const data = new FormData();
   FIELD_ORDER.forEach(f => data.append(cfg.map[f], form.elements[f].value));
+  const name = form.elements.fullname.value;
+  const talent = form.elements.talent.value;
 
   try{
     // no-cors: Google doesn't return a readable response, but the submission is recorded.
     await fetch(cfg.url, { method:'POST', mode:'no-cors', body:data });
     form.reset();
-    statusEl.style.color = '#8fca62';
-    statusEl.textContent = 'تم إرسال طلبك بنجاح! سنتواصل معك قريبًا.';
+    showSuccess(name, talent);
   }catch(err){
+    // الفشل هنا معناه إن الطلب مااتوصلش أصلاً (نت مقطوع مثلاً)، مش إن الفورم رفض.
     statusEl.style.color = '#ff9b9b';
-    statusEl.textContent = 'حدث خطأ أثناء الإرسال. حاول مرة أخرى.';
+    statusEl.textContent = 'النت قطع والإرسال مكتملش. جرّب تبعت تاني.';
   }finally{
     btn.disabled = false;
   }
