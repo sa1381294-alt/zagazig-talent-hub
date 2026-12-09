@@ -114,14 +114,6 @@ footer{border-top:1px solid var(--line);padding:24px 0;background:#020e08}.foote
 </div></footer>
 
 <script>
-/* =====================================================================
-   الإعداد — الصق هنا "الرابط المعبّأ مسبقًا" (pre-filled link) من جوجل فورم.
-   في الفورم: ⋮ ← Get pre-filled link ← اكتب أي إجابة في كل سؤال ← Get link ← الصق الرابط بين علامتي التنصيص.
-
-   ترتيب الأسئلة في جوجل فورم (كما هو الآن):
-   1) الاسم  2) رقم الهاتف  3) مجال الموهبة  4) تفاصيل إضافية  5) رابط فيديو
-   مهم: املأ كل الأسئلة الخمسة (حتى الاختيارية) قبل الضغط على Get link.
-   ===================================================================== */
 const PREFILLED_LINK = "https://docs.google.com/forms/d/e/1FAIpQLSeA-Gv5IITkvr3r9DTQ16hl8HFNp_o46AnXhf6T3viQofsLZg/viewform?usp=pp_url&entry.186721412=x&entry.1575394252=x&entry.1888331744=x&entry.362949004=x&entry.2073492231=x";
 
 const FIELD_ORDER = ['fullname','phone','talent','details','video'];
@@ -144,8 +136,6 @@ const form = document.getElementById('applicationForm');
 const statusEl = document.getElementById('formStatus');
 const btn = form.querySelector('.submit');
 
-/* لينك جروب الكورال — مبيظهرش غير بعد ما الرد يتسجل فعلاً.
-   'choir' = لأصحاب مجال الكورال بس، 'all' = لكل اللي قدّم. */
 const CHOIR_LINK_FOR = 'choir';
 const CHOIR_LINK = 'https://chat.whatsapp.com/GrYW7zaUP91J8v8MNvSbc0';
 document.getElementById('choirLink').href = CHOIR_LINK;
@@ -186,12 +176,10 @@ form.addEventListener('submit', async function(e){
   const talent = form.elements.talent.value;
 
   try{
-    // no-cors: Google doesn't return a readable response, but the submission is recorded.
     await fetch(cfg.url, { method:'POST', mode:'no-cors', body:data });
     form.reset();
     showSuccess(name, talent);
   }catch(err){
-    // الفشل هنا معناه إن الطلب مااتوصلش أصلاً (نت مقطوع مثلاً)، مش إن الفورم رفض.
     statusEl.style.color = '#ff9b9b';
     statusEl.textContent = 'النت قطع والإرسال مكتملش. جرّب تبعت تاني.';
   }finally{
